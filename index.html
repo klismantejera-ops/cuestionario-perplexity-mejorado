@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cuestionario Futurista Hardware y Redes</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+  body {
+    font-family: 'Orbitron', sans-serif;
+    margin: 0; padding: 0;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #00ffea;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .container {
+    background: rgba(10, 10, 30, 0.85);
+    max-width: 650px;
+    width: 90%;
+    border-radius: 15px;
+    padding: 30px 40px;
+    box-shadow: 0 0 20px #00ffea44;
+    border: 2px solid #00ffea;
+  }
+  h1, h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+  label {
+    display: block;
+    margin: 12px 0 5px;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  input[type="text"] {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 1rem;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: #021019;
+    color: #00ffea;
+    box-shadow: inset 0 0 10px #00ffea88;
+    transition: background 0.3s ease;
+  }
+  input[type="text"]:focus {
+    background: #01141f;
+  }
+  button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #021019;
+    background: #00ffc8;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #00ffc8cc;
+    transition: all 0.3s ease;
+  }
+  button:disabled {
+    background: #00705f60;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  button:hover:not(:disabled) {
+    background: #00ffea;
+    color: #011f1a;
+    box-shadow: 0 0 25px #00ffea, 0 0 40px #00ffea;
+  }
+  #question-container {
+    margin-top: 30px;
+  }
+  .hide {
+    display: none !important;
+  }
+  .question {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 12px #00ffeacc;
+  }
+  .answers {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .answer-btn {
+    background: #011f29;
+    border-radius: 12px;
+    padding: 15px 20px;
+    font-size: 1.1rem;
+    color: #00ffea;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: inset 0 0 7px #00b99d70;
+    text-align: left;
+  }
+  .answer-btn:hover {
+    background: #00323f;
+  }
+  .answer-btn.selected {
+    border-color: #00ffea;
+    box-shadow: 0 0 25px #00ffea;
+    background: #002628;
+  }
+  .answer-btn.correct {
+    border-color: #00ff44;
+    background: #003e01;
+    box-shadow: 0 0 30px #00ff44;
+    color: #aaffaa;
+  }
+  .answer-btn.incorrect {
+    border-color: #ff244f;
+    background: #400000;
+    box-shadow: 0 0 30px #ff244f;
+    color: #ffaaaa;
+  }
+  #next-btn {
+    margin-top: 25px;
+  }
+  #result-container {
+    margin-top: 30px;
+    background: #011b24;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00ffea88;
+  }
+  #score {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+  #details ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  #details li {
+    margin: 8px 0;
+    font-size: 1rem;
+  }
+  .correct-detail {
+    color: #00ff44;
+    font-weight: bold;
+  }
+  .incorrect-detail {
+    color: #ff244f;
+    font-weight: bold;
+  }
+  @media (max-width: 480px) {
+    body {
+      padding: 15px;
+    }
+    .container {
+      padding
